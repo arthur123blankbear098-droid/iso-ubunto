@@ -1,0 +1,15 @@
+name: Gerar ISO
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo bash criar-iso.sh
+      - run: sudo cp /root/build/meusistema.iso .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: meusistema-iso
+          path: meusistema.iso
+          compression-level: 0
