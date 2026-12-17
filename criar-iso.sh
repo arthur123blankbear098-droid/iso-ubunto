@@ -3,7 +3,8 @@
 [ "$(id -u)" = 0 ] || { echo "Execute com sudo"; exit 1; }
 set -e
 apt-get update
-apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools dosfstools npm
+apt-get install -y debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin grub-common mtools dosfstools
+command -v npm >/dev/null || apt-get install -y npm
 mkdir -p /root/build
 set -e
 cd /root/build
@@ -29,7 +30,7 @@ apt-get install -y --no-install-recommends linux-image-generic live-boot live-bo
 locale-gen pt_BR.UTF-8
 echo LANG=pt_BR.UTF-8 > /etc/default/locale
 printf "XKBLAYOUT=br\nXKBVARIANT=abnt2\n" > /etc/default/keyboard
-useradd -m -s /bin/bash -G sudo,audio,video,netdev jogador
+useradd -m -s /bin/bash -G sudo,audio,video jogador
 echo jogador:jogador | chpasswd
 echo meusistema > /etc/hostname
 printf "ALGO=zstd\nPERCENT=60\n" > /etc/default/zramswap
